@@ -14,8 +14,20 @@ engineering-skills:
 	npx skills add mattpocock/skills/skills/productivity -a pi -g -y
 
 workflow-skills:
-	npx skills add mitsuhiko/agent-stuff -s librarian -a pi -g -y
+	npx skills add mitsuhiko/agent-stuff -s librarian -a pi -a claude-code -g -y
 
 tool-skills:
-	npx skills add boldsoftware/exe.dev -s using-exe-dev -a pi -g -y
-	npx skills add cli/cli -s gh -a pi -g -y
+	npx skills add cli/cli -s gh -a pi -a claude-code -g -y
+	npx skills add typesafe-ai/skills -s typesafe-ai -a pi -g -y
+
+claude-marketplaces:
+	claude plugin marketplace add max-sixty/worktrunk
+	claude plugin marketplace add typesafe-ai/skills
+
+claude-plugins: claude-marketplaces
+	claude plugin install typesafe@typesafe-ai
+	claude plugin install worktrunk@worktrunk
+
+claude-plugins-official:
+	claude plugin install mattpocock-skills@claude-plugins-official
+	claude plugin install skill-creator@claude-plugins-official
