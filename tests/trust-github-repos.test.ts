@@ -61,9 +61,7 @@ for (const remote of untrustedRemotes) {
   });
 }
 
-type TrustHandler = (
-  event: ProjectTrustEvent,
-) => Promise<ProjectTrustEventResult>;
+type TrustHandler = (event: ProjectTrustEvent) => Promise<ProjectTrustEventResult>;
 
 function registerHandler(exec: ExtensionAPI["exec"]): TrustHandler {
   let handler: TrustHandler | undefined;
@@ -166,13 +164,7 @@ test("trust follows the event's checkout and all of its origin URLs", async (t) 
   assert.deepEqual(await decide(nested), { trusted: "yes", remember: true });
   assert.deepEqual(await decide(untrusted), { trusted: "undecided" });
 
-  git(
-    trusted,
-    "config",
-    "--add",
-    "remote.origin.url",
-    "https://github.com/other/repo.git",
-  );
+  git(trusted, "config", "--add", "remote.origin.url", "https://github.com/other/repo.git");
   assert.deepEqual(await decide(nested), { trusted: "undecided" });
 
   git(trusted, "remote", "remove", "origin");

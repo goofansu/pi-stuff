@@ -7,10 +7,7 @@
  * granted and remembered so future sessions do not prompt.
  */
 
-import type {
-  ExtensionAPI,
-  ProjectTrustEventResult,
-} from "@earendil-works/pi-coding-agent";
+import type { ExtensionAPI, ProjectTrustEventResult } from "@earendil-works/pi-coding-agent";
 
 const TRUSTED_GITHUB_OWNERS = new Set(["goofansu"]);
 const GIT_TIMEOUT_MS = 5_000;
@@ -31,9 +28,7 @@ function parseGitHubRemoteUrl(remoteUrl: string): GitHubRepo | null {
   }
 
   // SCP-like SSH syntax: git@github.com:owner/repo.git
-  const scpMatch = value.match(
-    /^(?:[^@/:\s]+@)?github\.com:([^/:\s]+)\/([^/\s]+?)(?:\.git)?\/?$/i,
-  );
+  const scpMatch = value.match(/^(?:[^@/:\s]+@)?github\.com:([^/:\s]+)\/([^/\s]+?)(?:\.git)?\/?$/i);
   if (scpMatch) {
     return {
       owner: scpMatch[1],
@@ -46,10 +41,7 @@ function parseGitHubRemoteUrl(remoteUrl: string): GitHubRepo | null {
     if (
       (parsed.protocol !== "https:" && parsed.protocol !== "ssh:") ||
       (parsed.hostname.toLowerCase() !== "github.com" &&
-        !(
-          parsed.protocol === "https:" &&
-          parsed.hostname.toLowerCase() === "github.int.exe.xyz"
-        ))
+        !(parsed.protocol === "https:" && parsed.hostname.toLowerCase() === "github.int.exe.xyz"))
     ) {
       return null;
     }
@@ -73,16 +65,12 @@ export function isTrustedGitHubRemote(remoteUrl: string): boolean {
   return !!repo && TRUSTED_GITHUB_OWNERS.has(repo.owner.toLowerCase());
 }
 
-async function getOriginRemoteUrls(
-  pi: ExtensionAPI,
-  cwd: string,
-): Promise<string[]> {
+async function getOriginRemoteUrls(pi: ExtensionAPI, cwd: string): Promise<string[]> {
   try {
-    const result = await pi.exec(
-      "git",
-      ["remote", "get-url", "--all", "origin"],
-      { cwd, timeout: GIT_TIMEOUT_MS },
-    );
+    const result = await pi.exec("git", ["remote", "get-url", "--all", "origin"], {
+      cwd,
+      timeout: GIT_TIMEOUT_MS,
+    });
 
     if (result.code !== 0) {
       return [];
