@@ -15,6 +15,7 @@ engineering-skills:
 
 workflow-skills:
 	npx skills add mitsuhiko/agent-stuff -s librarian -a pi -a claude-code -g -y
+	npx skills add goofansu/skills/skills/creative -a pi -a claude-code -g -y
 
 tool-skills:
 	npx skills add cli/cli -s gh -a pi -a claude-code -g -y
