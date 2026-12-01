@@ -5,7 +5,6 @@ install: packages skills
 packages:
 	pi install .
 	pi install ../pi-web
-	pi install npm:@earendil-works/pi-voice
 	pi install npm:@earendil-works/pi-radius-web-search
 
 skills: engineering-skills workflow-skills tool-skills
@@ -15,10 +14,8 @@ engineering-skills:
 	npx skills add mattpocock/skills/skills/productivity -a pi -g -y
 
 workflow-skills:
-	npx skills add humanlayer/skills -s show-me -s visual-pr -a pi -g -y
 	npx skills add mitsuhiko/agent-stuff -s librarian -a pi -g -y
 
 tool-skills:
 	npx skills add boldsoftware/exe.dev -s using-exe-dev -a pi -g -y
 	npx skills add cli/cli -s gh -a pi -g -y
-	npx skills add herdrdev/herdr -s herdr -a pi -g -y
