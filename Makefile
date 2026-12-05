@@ -11,8 +11,8 @@ skills: engineering-skills workflow-skills tool-skills
 
 engineering-skills:
 	npx skills add goofansu/skills/skills/engineering -a pi -a claude-code -g -y
-	npx skills add mattpocock/skills/skills/engineering -a pi -g -y
-	npx skills add mattpocock/skills/skills/productivity -a pi -g -y
+	npx skills add https://github.com/mattpocock/skills/tree/v1.3.2/skills/engineering -a pi -g -y
+	npx skills add https://github.com/mattpocock/skills/tree/v1.3.2/skills/productivity -a pi -g -y
 
 workflow-skills:
 	npx skills add goofansu/skills/skills/creative -a pi -a claude-code -g -y
